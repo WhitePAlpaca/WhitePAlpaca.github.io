@@ -134,10 +134,15 @@
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     var sTop = sr.top - hr.top, sLeft = sr.left - hr.left;
     sceneL = sLeft; sceneT = sTop;
-    var wide = W >= 920;
-    cx = sLeft + sr.width / 2;
-    waterY = sTop + sr.height * (wide ? 0.36 : 0.32);
-    scale = Math.min(sr.height * (wide ? 0.62 : 0.58) / BOTTOM, sr.width * 0.40 / 0.7);
+    var copy = document.getElementById("hero-copy");
+    var copyBottom = copy ? copy.getBoundingClientRect().bottom - hr.top : H * 0.3;
+    cx = W / 2;
+    scale = Math.min(W * 0.34 / 0.7, H * 0.4);
+    waterY = copyBottom + APEX * -scale + Math.max(28, H * 0.04);
+    var moonEl = hero.querySelector(".moon");
+    if (moonEl) moonEl.style.top = W < 760 ? Math.round(copyBottom + 8) + "px" : "";
+    var maxWater = H * 0.66;
+    if (waterY > maxWater) { scale = Math.max(120, scale - (waterY - maxWater) / 0.56); waterY = maxWater; }
     hero.style.setProperty("--water", waterY + "px");
     stars = [];
     var n = Math.round(W * waterY / 5200);
@@ -284,8 +289,7 @@
     });
 
     // depth marks, like the app's right edge
-    var sr = scene.getBoundingClientRect(), hr2 = hero.getBoundingClientRect();
-    var edge = sr.right - hr2.left - 6;
+    var edge = Math.min(W - 16, cx + scale * 1.2);
     g.font = "600 12px 'Atkinson Next', system-ui, sans-serif"; g.textAlign = "right"; g.textBaseline = "middle";
     [[0, "now"], [7, "1 wk"], [30, "1 mo"], [182, "6 mo"], [365, "1 yr"], [730, "2 yrs"]].forEach(function (mk) {
       var y = waterY + yForDepth(depthForAge(mk[0])) * scale * Math.cos(pitch);
@@ -545,44 +549,23 @@
   card.querySelector("[data-another]").addEventListener("click", function () { var prev = current; closeCard(); setTimeout(function () { surface(prev); }, calm ? 0 : 340); });
   card.querySelector("[data-notnow]").addEventListener("click", function () { toast("Okay. It'll stay down for two weeks."); closeCard(); });
 
-  // ---------- The dock: write a line or record, and it joins the ice ----------
-  var dock = document.getElementById("dock"), input = document.getElementById("dock-input");
-  var timerEl = dock.querySelector(".dock-timer"), toastEl = scene.querySelector(".dock-toast"), toastT = null;
+  // ---------- Toast ----------
+  var toastEl = scene.querySelector(".dock-toast"), toastT = null;
   function toast(text) {
+    if (!toastEl) return;
     toastEl.textContent = text; toastEl.classList.remove("show"); void toastEl.offsetWidth; toastEl.classList.add("show");
-    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove("show"); }, 3600);
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove("show"); }, 3200);
   }
-  input.addEventListener("input", function () { dock.classList.toggle("has-text", input.value.trim().length > 0); dock.querySelector(".dock-rec").setAttribute("aria-label", input.value.trim() ? "Keep it" : "Record a voice memo"); });
-  var recTimer = null, recStart = 0;
-  function keep(kind, text) {
-    IDEAS.forEach(function (i) { if (i.born != null) i.highlight = false; });
-    var idea = { kind: kind, age: 0, born: performance.now(), title: kind === "voice" ? "New voice memo" : "Your idea", words: text, highlight: true };
-    if (kind === "voice") { idea.tune = Math.floor(Math.random() * TUNES.length); idea.len = text; idea.words = "a hum you just caught"; }
-    place(idea); IDEAS.push(idea);
-    if (IDEAS.filter(function (i) { return i.born != null; }).length > 4) IDEAS.splice(IDEAS.indexOf(IDEAS.filter(function (i) { return i.born != null; })[0]), 1);
-    lastInteract = performance.now();
-    toast(kind === "voice" ? "Kept. Your hum is at the surface now." : "Kept. Over the weeks it will sink slowly. That's the point.");
-    setTimeout(function () { idea.highlight = false; }, 6000);
-  }
-  function stopRec() {
-    clearInterval(recTimer); recTimer = null;
-    var secs = Math.max(1, Math.round((performance.now() - recStart) / 1000));
-    dock.classList.remove("rec"); timerEl.textContent = "";
-    input.disabled = false;
-    keep("voice", "0:" + (secs < 10 ? "0" : "") + secs);
-  }
-  dock.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (recTimer) { stopRec(); return; }
-    var text = input.value.trim();
-    if (text) { keep("words", text); input.value = ""; dock.classList.remove("has-text"); input.blur(); return; }
-    dock.classList.add("rec"); input.disabled = true; recStart = performance.now(); timerEl.textContent = "Recording 0:00";
-    recTimer = setInterval(function () {
-      var s = Math.floor((performance.now() - recStart) / 1000);
-      timerEl.textContent = "Recording 0:0" + Math.min(9, s);
-      if (s >= 4) stopRec();
-    }, 250);
-  });
+
+  // ---------- Always alive: now and then an old light drifts up and settles back ----------
+  if (!calm) setInterval(function () {
+    if (!visible || current || dragging || performance.now() - lastInteract < 4000) return;
+    var pool = IDEAS.filter(function (i) { return i.age >= 7 && !i.highlight; });
+    var idea = pool[Math.floor(Math.random() * pool.length)];
+    if (!idea) return;
+    idea.highlight = true; idea.liftTarget = 0.3;
+    setTimeout(function () { if (current !== idea) { idea.liftTarget = 0; idea.highlight = false; } }, 2600);
+  }, 5200);
 
   // ---------- The paper boat and the alpaca ----------
   var boat = scene.querySelector(".boat"), floe = scene.querySelector(".floe");
@@ -602,7 +585,7 @@
       boat.style.transform = "translate(" + (x - 26 - sceneL) + "px," + (waterY - 30 + bob - sceneT) + "px) scaleX(" + (ph < 1 ? 1 : -1) + ") rotate(" + Math.sin(t * 1.3) * 3 + "deg)";
       boat.style.zIndex = ph < 1 ? 3 : 1;
       var fw = floe.offsetWidth;
-      var fx = (W >= 920 ? cx - scale * 0.95 - fw : 10) + Math.sin(t * 0.07) * (W >= 920 ? 30 : 10);
+      var fx = Math.max(8, cx - scale * 0.95 - fw - (W >= 920 ? 60 : 0)) + Math.sin(t * 0.07) * (W >= 920 ? 30 : 6);
       floe.style.transform = "translate(" + (fx - sceneL) + "px," + (waterY - floe.offsetHeight * 0.83 + Math.sin(t * 1.2) * 3 - sceneT) + "px) rotate(" + Math.sin(t * 0.9) * 1.5 + "deg)";
     }
     requestAnimationFrame(boatLoop);

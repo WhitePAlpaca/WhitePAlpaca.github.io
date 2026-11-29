@@ -46,25 +46,12 @@
       <div class="moon" aria-hidden="true"></div>
       <canvas id="berg" aria-hidden="true"></canvas>
 
-      <div class="hero-copy">
-        <p class="pill load" style="--i:0"><span class="dot"></span> Coming soon to Android</p>
-        <h1 class="load" style="--i:1">Catch it in a second.<br><span class="h1-quiet">Get it back months later.</span></h1>
-        <p class="lead load" style="--i:2">The Iceberg is a scratchpad for songwriters. Every lyric and hum you catch becomes a light in the ice. New ones float at the surface, old ones sink, and one day it brings an old one back with an honest reason why.</p>
-        <div class="hero-actions load" style="--i:3">
-          <a class="btn" href="#how">See how it works</a>
-          <span class="hint-try"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12 C 12 4, 24 20, 36 10 M30 6 L37 10 L31 15"/></svg> or play with the iceberg</span>
-        </div>
+      <div class="hero-copy" id="hero-copy">
+        <h1 class="load" style="--i:0">Catch it in a second.<br><span class="h1-quiet">Get it back months later.</span></h1>
+        <p class="lead load" style="--i:1">Every lyric and hum you catch becomes a light in the ice. Months later, The Iceberg brings one back to you.</p>
       </div>
 
       <div class="scene" id="scene">
-        <div class="chips load" style="--i:4" role="group" aria-label="Show ideas">
-          <button type="button" class="chip on" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="chip" data-filter="words" aria-pressed="false">Words</button>
-          <button type="button" class="chip" data-filter="voice" aria-pressed="false">Voice</button>
-          <button type="button" class="chip" data-filter="melody" aria-pressed="false">Melodies</button>
-        </div>
-        <p class="scene-hint load" style="--i:5">Drag to turn · tap a light to open it</p>
-
         <button class="boat" type="button" aria-label="A paper boat with a lantern">
           <svg viewBox="0 0 64 40" aria-hidden="true"><path class="boat-sail" d="M30 4 L30 26 L14 26 Z"/><path class="boat-hull" d="M4 26 L60 26 L50 36 L14 36 Z"/><path class="boat-fold" d="M32 26 L42 14 L50 26"/><circle class="boat-lamp" cx="31" cy="4" r="2.6"/></svg>
         </button>
@@ -98,21 +85,15 @@
           <p class="card-foot" data-f="foot">Chosen on this phone from how long it's been quiet. Nothing is analysed or sent anywhere.</p>
         </article>
 
-        <div class="scene-bottom load" style="--i:6">
+        <div class="scene-bottom load" style="--i:3">
+          <p class="dock-toast" role="status" aria-live="polite"></p>
           <button class="bti" type="button" data-bti>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg>
             Break the Ice
           </button>
-          <form class="dock" id="dock" autocomplete="off">
-            <label class="sr-only" for="dock-input">Write an idea</label>
-            <input id="dock-input" type="text" maxlength="90" placeholder="Write it down…" enterkeyhint="done">
-            <button class="dock-rec" type="submit" aria-label="Record a voice memo">
-              <span class="rec-dot"></span>
-              <svg class="keep-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
-            </button>
-            <span class="dock-timer" aria-live="polite"></span>
-          </form>
-          <p class="dock-toast" role="status" aria-live="polite"></p>
+          <a class="dive" href="#how">See how it works
+            <svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 2v22M3 17l7 7 7-7"/></svg>
+          </a>
         </div>
       </div>
     </section>
@@ -260,7 +241,6 @@
               <div class="rec-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <p class="rec-kept">Kept. It's at the top of your iceberg.</p>
             </div>
-            <button class="hs-replay btn-text" type="button" data-replay>Play the demo again</button>
           </div>
         </div>
       </section>
@@ -379,8 +359,40 @@
         </div>
       </section>
 
+      <!-- ============ LETTER + BETA ============ -->
+      <section class="beta" id="beta" data-depth="the deep">
+        <div class="wrap narrow">
+          <div class="letter reveal">
+            <p>I wanted a place that catches the pieces without asking anything back, keeps them safe, and then does the part nobody else does: brings them back. The half-song from last spring, the line from a sleepless night. Nothing you made should be lost just because you were tired.</p>
+            <p class="sign"><img src="assets/alpaca.svg" alt="" width="40" height="40"> <span>Andrei Iakovlev<small>White Alpaca</small></span></p>
+          </div>
+
+          <div class="beta-box reveal">
+            <h2>Be one of the first to try it</h2>
+            <p>Leave your email and you'll get a beta invite when The Iceberg opens for testers on Google Play. One email, no newsletter.</p>
+            <form class="signup" data-signup novalidate>
+              <label for="beta-email">Email of your Google account</label>
+              <div class="signup-row">
+                <input id="beta-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" required>
+                <button class="btn" type="submit">Get a beta invite</button>
+              </div>
+              <fieldset class="makes">
+                <legend>What do you make? <span>(optional)</span></legend>
+                <label><input type="checkbox" name="makes" value="lyrics"><span>Lyrics</span></label>
+                <label><input type="checkbox" name="makes" value="melodies"><span>Melodies</span></label>
+                <label><input type="checkbox" name="makes" value="beats"><span>Beats</span></label>
+                <label><input type="checkbox" name="makes" value="singing"><span>Singing</span></label>
+                <label><input type="checkbox" name="makes" value="production"><span>Production</span></label>
+              </fieldset>
+              <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <p class="form-note" role="status" aria-live="polite">Your email is used only to send the beta invite.</p>
+            </form>
+          </div>
+
+        </div>
+      </section>
       <!-- ============ FAQ ============ -->
-      <section class="faq" id="faq" data-depth="the deep">
+      <section class="faq" id="faq" data-depth="the sea floor">
         <div class="wrap narrow">
           <h2 class="reveal">Questions</h2>
 
@@ -448,45 +460,13 @@
             <summary>Who makes this?</summary>
             <div><p>Me, Andrei Iakovlev. White Alpaca is my one-person studio, and The Iceberg is its first app. I make it slowly and with care, because I also had a phone full of forgotten hums. Write to me any time at <a href="mailto:anewyak@gmail.com">anewyak@gmail.com</a>.</p></div>
           </details>
-        </div>
-      </section>
-
-      <!-- ============ LETTER + BETA ============ -->
-      <section class="beta" id="beta" data-depth="the sea floor">
-        <div class="wrap narrow">
-          <div class="letter reveal">
-            <p>I wanted a place that catches the pieces without asking anything back, keeps them safe, and then does the part nobody else does: brings them back. The half-song from last spring, the line from a sleepless night. Nothing you made should be lost just because you were tired.</p>
-            <p class="sign"><img src="assets/alpaca.svg" alt="" width="40" height="40"> <span>Andrei Iakovlev<small>White Alpaca</small></span></p>
-          </div>
-
-          <div class="beta-box reveal">
-            <h2>Be one of the first to try it</h2>
-            <p>Leave your email and you'll get a beta invite when The Iceberg opens for testers on Google Play. One email, no newsletter.</p>
-            <form class="signup" data-signup novalidate>
-              <label for="beta-email">Email of your Google account</label>
-              <div class="signup-row">
-                <input id="beta-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" required>
-                <button class="btn" type="submit">Get a beta invite</button>
-              </div>
-              <fieldset class="makes">
-                <legend>What do you make? <span>(optional)</span></legend>
-                <label><input type="checkbox" name="makes" value="lyrics"><span>Lyrics</span></label>
-                <label><input type="checkbox" name="makes" value="melodies"><span>Melodies</span></label>
-                <label><input type="checkbox" name="makes" value="beats"><span>Beats</span></label>
-                <label><input type="checkbox" name="makes" value="singing"><span>Singing</span></label>
-                <label><input type="checkbox" name="makes" value="production"><span>Production</span></label>
-              </fieldset>
-              <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-              <p class="form-note" role="status" aria-live="polite">Your email is used only to send the beta invite.</p>
-            </form>
-          </div>
-
           <div class="contact reveal">
             <p>Questions, ideas, or just want to say hi?</p>
             <a class="mail" href="mailto:anewyak@gmail.com">anewyak@gmail.com</a>
           </div>
         </div>
       </section>
+
     </div>
   </main>
 

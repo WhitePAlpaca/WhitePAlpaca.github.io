@@ -50,10 +50,11 @@
   var navInk = $(".nav-ink"), navLinks = $$("[data-spy]"), spyOn = null;
   function spy() {
     if (!navInk) return;
-    var mid = innerHeight * 0.4, on = null;
+    var mid = innerHeight * 0.4, on = null, best = -Infinity;
     navLinks.forEach(function (a) {
       var sec = document.getElementById(a.getAttribute("data-spy"));
-      if (sec && sec.getBoundingClientRect().top < mid) on = a;
+      var t = sec ? sec.getBoundingClientRect().top : Infinity;
+      if (t < mid && t > best) { best = t; on = a; }
     });
     if (on && getComputedStyle(on).display === "none") on = null;
     if (on === spyOn) return;
@@ -105,12 +106,16 @@
   onView($$("[data-count]"), function (el) {
     var end = +el.getAttribute("data-count");
     if (calm) { el.textContent = end; return; }
-    var t0 = performance.now(), dur = 1400;
-    (function step(t) {
-      var k = Math.min(1, (t - t0) / dur);
-      el.textContent = Math.round(1 + (end - 1) * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(step);
-    })(t0);
+    var count = function () {
+      var t0 = performance.now(), dur = 1600;
+      (function step(t) {
+        var k = Math.min(1, (t - t0) / dur);
+        el.textContent = Math.round(1 + (end - 1) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    };
+    count();
+    setInterval(count, 9000);
   }, 0.6);
 
   // ---------- Home-screen capture demo ----------
@@ -122,16 +127,15 @@
       timers.forEach(clearTimeout); timers = [];
       hs.className = "homescreen reveal seen";
       time.textContent = "0:00";
-      if (calm) { hs.classList.add("kept", "done"); time.textContent = "0:06"; return; }
+      if (calm) { hs.classList.add("kept"); time.textContent = "0:06"; return; }
       later(function () { hs.classList.add("tapping"); }, 700);
       later(function () { hs.classList.add("recording"); }, 1000);
       for (var s = 1; s <= 6; s++) (function (s) { later(function () { time.textContent = "0:0" + s; }, 1000 + s * 800); })(s);
       later(function () { hs.classList.remove("recording"); hs.classList.add("kept"); }, 1000 + 6 * 800 + 300);
       later(function () { hs.classList.remove("kept", "tapping"); }, 9200);
-      later(function () { hs.classList.add("done"); }, 9800);
+      later(run, 10600); // and again, for as long as the page is open
     };
-    onView([hs], run, 0.5);
-    hs.querySelector("[data-replay]").addEventListener("click", run);
+    onView([hs], run, 0.3);
   }
 
   // ---------- Studio views ----------
