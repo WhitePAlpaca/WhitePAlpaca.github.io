@@ -18,6 +18,10 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
     .grid a { display: grid; gap: 6px; color: #9fc4dc; font-weight: 700; text-decoration: none; }
     .grid img { width: 100%; border-radius: 10px; border: 1px solid #2a3747; }
+    .clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+    .clips figure { margin: 0; display: grid; gap: 6px; }
+    .clips video { width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; border: 1px solid #2a3747; background: #000; }
+    .clips a { color: #9fc4dc; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -28,6 +32,21 @@
     <p>70 seconds, 1080×1920, 60 fps, with an original soundtrack and sound effects. Every feature: capture, lyrics, the writing room, Pocket Studio, Keys, Beats, vocal tools, projects and more.</p>
     <video src="the-iceberg-features.mp4" poster="features-cover.jpg" controls playsinline preload="metadata" style="max-width:360px;aspect-ratio:9/16;justify-self:center"></video>
     <p><a class="btn" href="the-iceberg-features.mp4" download="the-iceberg-features.mp4">Download the one-minute video</a></p>
+
+    <h2 style="margin:24px 0 0">Feature clips, one per post</h2>
+    <p>Six vertical clips, 13 seconds each, 1080×1920, with sound. Tap a title to download.</p>
+    <div class="clips">
+      <figure><video src="clip-capture.mp4" controls playsinline preload="none" poster="clip-capture.jpg"></video><figcaption><a href="clip-capture.mp4" download>Capture</a></figcaption></figure>
+      <figure><video src="clip-room.mp4" controls playsinline preload="none" poster="clip-room.jpg"></video><figcaption><a href="clip-room.mp4" download>Writing room</a></figcaption></figure>
+      <figure><video src="clip-lyrics.mp4" controls playsinline preload="none" poster="clip-lyrics.jpg"></video><figcaption><a href="clip-lyrics.mp4" download>Lyrics</a></figcaption></figure>
+      <figure><video src="clip-studio.mp4" controls playsinline preload="none" poster="clip-studio.jpg"></video><figcaption><a href="clip-studio.mp4" download>Pocket Studio</a></figcaption></figure>
+      <figure><video src="clip-keys.mp4" controls playsinline preload="none" poster="clip-keys.jpg"></video><figcaption><a href="clip-keys.mp4" download>Keys and Beats</a></figcaption></figure>
+      <figure><video src="clip-private.mp4" controls playsinline preload="none" poster="clip-private.jpg"></video><figcaption><a href="clip-private.mp4" download>Privacy</a></figcaption></figure>
+    </div>
+
+    <h2 style="margin:24px 0 0">Google Play listing</h2>
+    <p>8 screenshots, the feature graphic and the store text, ready to upload.</p>
+    <p><a class="btn" href="play-store-en.zip" download>English (zip)</a> <a class="btn" href="play-store-ru.zip" download>Русский (zip)</a></p>
 
     <h2 style="margin:24px 0 0">Short, vertical, for TikTok, Reels and Shorts</h2>
     <p>17 seconds, 1080×1920, 60 fps, with an original chill soundtrack and sound effects (made for this video, free to use).</p>
