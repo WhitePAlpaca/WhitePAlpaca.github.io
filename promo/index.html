@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promo · The Iceberg</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1017">
+  <link rel="icon" href="/assets/alpaca.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Atkinson Next"; src: url("/assets/fonts/atkinson-next.woff2") format("woff2"); font-weight: 200 800; }
+    body { margin: 0; background: #0b1017; color: #eef3f7; font: 400 1.05rem/1.55 "Atkinson Next", system-ui, sans-serif; }
+    main { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; display: grid; gap: 20px; }
+    h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: -.02em; }
+    p { margin: 0; color: #a9b8c6; }
+    video { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; border: 1px solid #2a3747; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #e9b872; color: #1b1408; font-weight: 800; text-decoration: none; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .grid a { display: grid; gap: 6px; color: #9fc4dc; font-weight: 700; text-decoration: none; }
+    .grid img { width: 100%; border-radius: 10px; border: 1px solid #2a3747; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>The Iceberg promo</h1>
+    <p>24 seconds, 1920×1080, 60 fps, no sound.</p>
+    <video src="the-iceberg-promo.mp4" poster="still-6-end.png" controls playsinline preload="metadata"></video>
+    <p><a class="btn" href="the-iceberg-promo.mp4" download="the-iceberg-promo.mp4">Download the video</a></p>
+    <p>Stills (tap to download):</p>
+    <div class="grid">
+      <a href="still-1-voice-memos.png" download><img src="still-1-voice-memos.png" alt="Hundreds of voice memos. Nobody opens them again.">Voice memos</a>
+      <a href="still-3-break-the-ice.png" download><img src="still-3-break-the-ice.png" alt="With an honest reason why.">Break the Ice</a>
+      <a href="still-5-private.png" download><img src="still-5-private.png" alt="No account. No cloud. No AI.">Private</a>
+      <a href="still-6-end.png" download><img src="still-6-end.png" alt="The Iceberg end card">End card</a>
+    </div>
+  </main>
+</body>
+</html>
