@@ -9,6 +9,15 @@
   // To use a Google Form or another service instead, change this one line.
   var SIGNUP_ENDPOINT = "https://formsubmit.co/ajax/anewyak@gmail.com";
   var CONTACT = "anewyak@gmail.com";
+  // Optional: a Google Apps Script web app URL that adds each sign-up as a row in a Google Sheet.
+  // Leave empty to skip. Setup steps are in the promo folder (beta-signups-sheet.md).
+  var SHEET_ENDPOINT = "";
+  var LANG = (document.documentElement.lang || "en").slice(0, 2);
+  // The automatic "you're on the list" email FormSubmit sends to each person who signs up.
+  var WELCOME = {
+    en: "Thanks for signing up for The Iceberg beta. You're on the list.\n\nWhen the closed test opens on Google Play, I'll send one email to this address with the link to join and install the app. Nothing else until then, no newsletter.\n\nIf you want to tell me what you make or what you'd love the app to do, write to me at anewyak@gmail.com. I read everything.\n\nAndrei Iakovlev\nWhite Alpaca, whitealpaca.tech",
+    ru: "Спасибо, что записался на бету The Iceberg. Ты в списке.\n\nКогда на Google Play откроется закрытое тестирование, я пришлю одно письмо на этот адрес со ссылкой, чтобы присоединиться и установить приложение. До тех пор больше ничего, никаких рассылок.\n\nЕсли хочешь рассказать, что ты создаёшь или чего ждёшь от приложения, напиши мне: anewyak@gmail.com. Я читаю всё.\n\nАндрей Яковлев\nWhite Alpaca, whitealpaca.tech",
+  };
 
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.add("js");
@@ -148,7 +157,9 @@
       tabs.forEach(function (t) { var on = t === btn; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
       placeInk(btn);
       if (focus) btn.focus();
-      var src = "assets/screens/" + btn.getAttribute("data-shot") + ".webp";
+      // keep the page's own folder prefix ("" on the English page, "../" on /ru/)
+      var prefix = (img.getAttribute("src") || "").replace(/assets\/screens\/.*$/, "");
+      var src = prefix + "assets/screens/" + btn.getAttribute("data-shot") + ".webp";
       if (img.getAttribute("src") === src) return;
       var pre = new Image();
       pre.onload = function () {
@@ -187,39 +198,50 @@
       if (!EMAIL.test(email)) {
         input.setAttribute("aria-invalid", "true");
         note.className = "form-note err";
-        note.textContent = "That email doesn't look complete. Check it and try again.";
+        note.textContent = LANG === "ru" ? "Адрес выглядит неполным. Проверь его и попробуй ещё раз." : "That email doesn't look complete. Check it and try again.";
         input.focus();
         return;
       }
       var honey = form.querySelector("[name=_honey]");
       var makes = $$("input[name=makes]:checked", form).map(function (c) { return c.value; }).join(", ");
+      var T = LANG === "ru"
+        ? { sending: "Отправляю…", done: "Ты в списке", thanks: "Спасибо! Приглашение придёт на " + email + ", когда откроется бета." }
+        : { sending: "Sending…", done: "You're on the list", thanks: "Thank you. Your invite will come to " + email + " when the beta opens." };
       form.classList.add("busy");
-      btn.textContent = "Sending…";
+      btn.textContent = T.sending;
+      if (SHEET_ENDPOINT && !(honey && honey.value)) {
+        // A copy for the Google Sheet. no-cors: the script can't read the reply, and doesn't need to.
+        fetch(SHEET_ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams({ email: email, makes: makes, lang: LANG, page: location.pathname }) }).catch(function () {});
+      }
       fetch(SIGNUP_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           email: email,
           makes: makes || "not said",
+          language: LANG,
           _subject: "The Iceberg beta: " + email,
           _template: "table",
           _captcha: "false",
+          _autoresponse: WELCOME[LANG] || WELCOME.en,
           _honey: honey ? honey.value : "",
         }),
       }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
           if (!(res.ok && String(res.j.success) !== "false")) throw new Error("not accepted");
           form.classList.remove("busy"); form.classList.add("sent");
-          btn.innerHTML = '<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg> You\'re on the list';
+          btn.innerHTML = '<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg> ' + T.done;
           note.className = "form-note ok";
-          note.textContent = "Thank you. Your invite will come to " + email + " when the beta opens.";
+          note.textContent = T.thanks;
         })
         .catch(function () {
           form.classList.remove("busy");
           btn.textContent = labelText;
           note.className = "form-note err";
           var href = "mailto:" + CONTACT + "?subject=" + encodeURIComponent("The Iceberg beta") + "&body=" + encodeURIComponent("Please send a beta invite to: " + email);
-          note.innerHTML = 'The sign-up didn\'t go through. <a href="' + href + '">Send it by email instead</a>, or try again.';
+          note.innerHTML = LANG === "ru"
+            ? 'Не получилось отправить. <a href="' + href + '">Напиши мне на почту</a> или попробуй ещё раз.'
+            : 'The sign-up didn\'t go through. <a href="' + href + '">Send it by email instead</a>, or try again.';
         });
     });
   });

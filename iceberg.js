@@ -88,6 +88,25 @@
     { kind: "words", age: 700, title: "Voicemail", words: "everything I meant to tell you\nfits inside a voicemail I never sent" },
     { kind: "voice", age: 60, title: "Stairwell", words: "humming in the stairwell, the echo was perfect", len: "0:19", tune: 1 },
   ];
+  var RU = (document.documentElement.lang || "").slice(0, 2) === "ru";
+  if (RU) {
+    [
+      ["Фонари", "фонари гудят в си-бемоль\nкажется, слышу только я"],
+      ["3 часа ночи", "песня, которая звучит как кухня в 3 часа ночи"],
+      ["Напев во вторник", "по дороге домой, си-бемоль"],
+      ["Свет на крыльце", "я оставил свет на крыльце для призрака\nа призраком был я"],
+      ["Четыре такта ре минора", "сделано в «Клавишах», фортепиано с войлоком"],
+      ["Аккорды для автоответчика", "напето в ночном автобусе,\nчетырнадцать секунд чего-то"],
+      ["Идея для бриджа", "половинный темп, потом тишина,\nпотом припев на тон выше"],
+      ["Гимн ночного автобуса", "Гимн ночного автобуса\n(название, которое ждёт свою песню)"],
+      ["Ноябрь", "твоё пальто всё ещё пахнет ноябрём\nя его не стираю и не ношу"],
+      ["Река", "если река помнит, то и я запомню"],
+      ["Бумажные кораблики", "мы сложили все обещания в бумажные кораблики\nи отпустили их по водостоку в море"],
+      ["Задержись на F", "Am – F – C – G\nзадержись на F на такт дольше"],
+      ["Голосовое", "всё, что я хотел тебе сказать,\nпомещается в голосовое, которое я не отправил"],
+      ["Лестница", "напевал на лестнице, эхо было идеальным"],
+    ].forEach(function (t, k) { IDEAS[k].title = t[0]; IDEAS[k].words = t[1]; });
+  }
   var TUNES = [
     { bpm: 80, chords: [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]], notes: [[69, 1], [72, .5], [71, .5], [69, 1], [67, 1], [65, 1.5], [64, .5], [65, 1], [67, 1], [64, 2], [0, .5], [67, .5], [69, 1], [71, 1], [72, 2]] },
     { bpm: 92, chords: [[58, 62, 65], [55, 58, 62], [51, 55, 58], [53, 57, 60]], notes: [[70, .5], [70, .5], [72, .5], [74, 1.5], [72, .5], [70, 1], [67, 1], [0, .5], [65, .5], [67, .5], [70, 1], [72, 1], [70, 2.5]] },
@@ -291,7 +310,7 @@
     // depth marks, like the app's right edge
     var edge = Math.min(W - 16, cx + scale * 1.2);
     g.font = "600 12px 'Atkinson Next', system-ui, sans-serif"; g.textAlign = "right"; g.textBaseline = "middle";
-    [[0, "now"], [7, "1 wk"], [30, "1 mo"], [182, "6 mo"], [365, "1 yr"], [730, "2 yrs"]].forEach(function (mk) {
+    (RU ? [[0, "сейчас"], [7, "1 нед"], [30, "1 мес"], [182, "6 мес"], [365, "1 год"], [730, "2 года"]] : [[0, "now"], [7, "1 wk"], [30, "1 mo"], [182, "6 mo"], [365, "1 yr"], [730, "2 yrs"]]).forEach(function (mk) {
       var y = waterY + yForDepth(depthForAge(mk[0])) * scale * Math.cos(pitch);
       if (y > H - 30) return;
       g.strokeStyle = "rgba(154,168,182,.5)"; g.lineWidth = 1;
@@ -462,8 +481,20 @@
   var f = function (k) { return card.querySelector('[data-f="' + k + '"]'); };
   var playBtn = card.querySelector("[data-play]");
   var current = null, stopPlay = null, surfaced = {};
-  var KIND = { words: "Words", voice: "Voice", melody: "Melody" };
+  var KIND = RU ? { words: "Слова", voice: "Голос", melody: "Мелодия" } : { words: "Words", voice: "Voice", melody: "Melody" };
+  function plural(n, one, few, many) {
+    var m10 = n % 10, m100 = n % 100;
+    return n + " " + (m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many);
+  }
   function ago(d) {
+    if (RU) {
+      if (d < 1) return "только что";
+      if (d < 2) return "вчера";
+      if (d < 7) return plural(Math.round(d), "день", "дня", "дней") + " назад";
+      if (d < 30) { var wr = Math.round(d / 7); return wr === 1 ? "неделю назад" : plural(wr, "неделю", "недели", "недель") + " назад"; }
+      if (d < 365) { var mr = Math.round(d / 30); return mr === 1 ? "месяц назад" : plural(mr, "месяц", "месяца", "месяцев") + " назад"; }
+      var yr = Math.round(d / 365); return yr === 1 ? "год назад" : plural(yr, "год", "года", "лет") + " назад";
+    }
     if (d < 1) return "just now";
     if (d < 2) return "yesterday";
     if (d < 7) return Math.round(d) + " days ago";
@@ -472,7 +503,17 @@
     var y = Math.round(d / 365); return y === 1 ? "a year ago" : y + " years ago";
   }
   function reasons(idea) {
-    var out = ["You caught this " + ago(idea.age) + "."];
+    var out;
+    if (RU) {
+      out = ["Ты поймал это " + ago(idea.age) + "."];
+      out.push(idea.opened ? "В последний раз ты открывал это " + ago(idea.opened) + "." : "С тех пор ты это не открывал.");
+      if (idea.unfinished) out.push("Это ещё не закончено.");
+      else if (idea.fav) out.push("Когда-то ты отметил это звёздочкой.");
+      else if (idea.recording || idea.kind === "voice") out.push("К этому есть запись.");
+      else out.push("Это не связано ни с одной другой идеей.");
+      return out.slice(0, 3);
+    }
+    out = ["You caught this " + ago(idea.age) + "."];
     out.push(idea.opened ? "You last opened it " + ago(idea.opened) + "." : "You haven't opened it since.");
     if (idea.unfinished) out.push("It's still unfinished.");
     else if (idea.fav) out.push("You starred it once.");
@@ -547,7 +588,7 @@
   }
   scene.querySelector("[data-bti]").addEventListener("click", function () { lastInteract = performance.now(); surface(); });
   card.querySelector("[data-another]").addEventListener("click", function () { var prev = current; closeCard(); setTimeout(function () { surface(prev); }, calm ? 0 : 340); });
-  card.querySelector("[data-notnow]").addEventListener("click", function () { toast("Okay. It'll stay down for two weeks."); closeCard(); });
+  card.querySelector("[data-notnow]").addEventListener("click", function () { toast(RU ? "Это останется внизу две недели." : "Okay. It'll stay down for two weeks."); closeCard(); });
 
   // ---------- Toast ----------
   var toastEl = scene.querySelector(".dock-toast"), toastT = null;
