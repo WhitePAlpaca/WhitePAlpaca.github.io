@@ -7,16 +7,16 @@
   // Where beta sign-ups go. FormSubmit forwards each one to this inbox as an email.
   // The first submission sends an "Activate form" email to the inbox: click it once.
   // To use a Google Form or another service instead, change this one line.
-  var SIGNUP_ENDPOINT = "https://formsubmit.co/ajax/anewyak@gmail.com";
-  var CONTACT = "anewyak@gmail.com";
+  var SIGNUP_ENDPOINT = "https://formsubmit.co/ajax/hello@whitealpaca.tech";
+  var CONTACT = "hello@whitealpaca.tech";
   // Optional: a Google Apps Script web app URL that adds each sign-up as a row in a Google Sheet.
   // Leave empty to skip. Setup steps are in the promo folder (beta-signups-sheet.md).
   var SHEET_ENDPOINT = "";
   var LANG = (document.documentElement.lang || "en").slice(0, 2);
   // The automatic "you're on the list" email FormSubmit sends to each person who signs up.
   var WELCOME = {
-    en: "Thanks for signing up for The Iceberg beta. You're on the list.\n\nWhen the closed test opens on Google Play, I'll send one email to this address with the link to join and install the app. Nothing else until then, no newsletter.\n\nIf you want to tell me what you make or what you'd love the app to do, write to me at anewyak@gmail.com. I read everything.\n\nAndrei Iakovlev\nWhite Alpaca, whitealpaca.tech",
-    ru: "Спасибо, что записался на бету The Iceberg. Ты в списке.\n\nКогда на Google Play откроется закрытое тестирование, я пришлю одно письмо на этот адрес со ссылкой, чтобы присоединиться и установить приложение. До тех пор больше ничего, никаких рассылок.\n\nЕсли хочешь рассказать, что ты создаёшь или чего ждёшь от приложения, напиши мне: anewyak@gmail.com. Я читаю всё.\n\nАндрей Яковлев\nWhite Alpaca, whitealpaca.tech",
+    en: "Thanks for signing up for The Iceberg beta. You're on the list.\n\nWhen the closed test opens on Google Play, I'll send one email to this address with the link to join and install the app. Nothing else until then, no newsletter.\n\nIf you want to tell me what you make or what you'd love the app to do, write to me at hello@whitealpaca.tech. I read everything.\n\nAndrei Iakovlev\nWhite Alpaca, whitealpaca.tech",
+    ru: "Спасибо, что записался на бету The Iceberg. Ты в списке.\n\nКогда на Google Play откроется закрытое тестирование, я пришлю одно письмо на этот адрес со ссылкой, чтобы присоединиться и установить приложение. До тех пор больше ничего, никаких рассылок.\n\nЕсли хочешь рассказать, что ты создаёшь или чего ждёшь от приложения, напиши мне: hello@whitealpaca.tech. Я читаю всё.\n\nАндрей Яковлев\nWhite Alpaca, whitealpaca.tech",
   };
 
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

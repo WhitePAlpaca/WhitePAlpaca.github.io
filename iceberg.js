@@ -113,6 +113,18 @@
     { bpm: 88, chords: [[50, 53, 57], [46, 50, 53], [48, 52, 55], [45, 49, 52]], notes: [[62, .5], [65, .5], [69, 1], [67, .5], [65, .5], [64, 1], [62, 1], [61, 1], [62, 2], [0, .5], [69, .5], [70, 1], [69, 2]] },
     { bpm: 76, chords: [[52, 55, 59], [48, 52, 55], [55, 59, 62], [50, 54, 57]], notes: [[64, 1], [67, 1], [69, 1.5], [67, .5], [64, 1], [62, 1], [60, 2], [0, .5], [62, .5], [64, 1], [67, 1], [64, 2]] },
   ];
+  // What the app would hear in each tune: the same words and the same rules as the app's "What's in it".
+  var HEARD = RU ? [
+    { what: "Напетая мелодия", facts: "Звучит в миноре, около A минор · Около 80 BPM (или 160) · От E4 до C5", ways: ["Сыграйте под неё Am – F – C – G.", "На 80 это темп баллады. Или удвойте хай-хэт для лоу-фай или трэпа.", "Послушайте её в A мажоре в Клавишах: та же мелодия, светлее."] },
+    { what: "Напетая мелодия", facts: "Звучит в мажоре, около Bb мажор · Около 92 BPM (или 184) · От F4 до D5", ways: ["Сыграйте под неё Bb – F – Gm – Eb.", "На 92 она ложится в расслабленный грув: бум-бэп, R&B или нео-соул.", "Она высоко взлетает: этот подъём — материал для припева."] },
+    { what: "Мелодия в нотах", facts: "Звучит в миноре, около D минор · Около 88 BPM (или 176) · От C#4 до Bb4", ways: ["Сыграйте под неё Dm – Bb – F – C.", "На 88 она ложится в расслабленный грув: бум-бэп, R&B или нео-соул.", "Она высоко взлетает: этот подъём — материал для припева."] },
+    { what: "Напетая мелодия", facts: "Звучит в миноре, около E минор · Около 76 BPM (или 152) · От C4 до A4", ways: ["Сыграйте под неё Em – C – G – D.", "На 76 это темп баллады. Или удвойте хай-хэт для лоу-фай или трэпа.", "Послушайте её в E мажоре в Клавишах: та же мелодия, светлее."] },
+  ] : [
+    { what: "A hummed or sung melody", facts: "Sounds minor, around A minor · Around 80 BPM (or 160) · From E4 to C5", ways: ["Play it over Am – F – C – G.", "At 80, it's ballad pace. Or double the hi-hats for a lo-fi or trap feel.", "Hear it in A major in Keys: the same tune, brighter."] },
+    { what: "A hummed or sung melody", facts: "Sounds major, around Bb major · Around 92 BPM (or 184) · From F4 to D5", ways: ["Play it over Bb – F – Gm – Eb.", "At 92, it sits in a laid-back pocket: boom-bap, R&B or neo-soul drums.", "It climbs a long way: that lift is chorus material."] },
+    { what: "A melody in notes", facts: "Sounds minor, around D minor · Around 88 BPM (or 176) · From C#4 to Bb4", ways: ["Play it over Dm – Bb – F – C.", "At 88, it sits in a laid-back pocket: boom-bap, R&B or neo-soul drums.", "It climbs a long way: that lift is chorus material."] },
+    { what: "A hummed or sung melody", facts: "Sounds minor, around E minor · Around 76 BPM (or 152) · From C4 to A4", ways: ["Play it over Em – C – G – D.", "At 76, it's ballad pace. Or double the hi-hats for a lo-fi or trap feel.", "Hear it in E major in Keys: the same tune, brighter."] },
+  ];
   var nextId = 1;
   function place(idea) {
     idea.key = "idea:" + (nextId++);
@@ -539,9 +551,18 @@
     playBtn.hidden = !tune;
     if (tune) f("len").textContent = idea.len || "0:12";
     f("whybox").hidden = !surfacing; f("actions").hidden = !surfacing; f("foot").hidden = !surfacing;
+    var heard = surfacing && idea.tune != null ? HEARD[idea.tune] : null;
+    f("heardbox").hidden = !heard;
+    if (heard) {
+      f("heardwhat").textContent = heard.what;
+      f("heardfacts").textContent = heard.facts;
+      f("ways").innerHTML = "";
+      heard.ways.slice(0, 2).forEach(function (w, k) { var li = document.createElement("li"); li.textContent = w; li.style.setProperty("--k", k); f("ways").appendChild(li); });
+    }
+    card.classList.toggle("has-heard", !!heard);
     if (surfacing) {
       f("reasons").innerHTML = "";
-      reasons(idea).forEach(function (r, k) { var li = document.createElement("li"); li.textContent = r; li.style.setProperty("--k", k); f("reasons").appendChild(li); });
+      reasons(idea).slice(0, heard ? 1 : 3).forEach(function (r, k) { var li = document.createElement("li"); li.textContent = r; li.style.setProperty("--k", k); f("reasons").appendChild(li); });
     }
     card.hidden = false;
     card.classList.remove("in"); void card.offsetWidth; card.classList.add("in");

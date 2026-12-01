@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Iceberg · Get your old song ideas back</title>
-  <meta name="description" content="The Iceberg is a songwriting scratchpad for Android. Catch a lyric or a hum in one tap, and get forgotten ideas back months later, each with an honest reason why. No account, no cloud, no AI.">
+  <meta name="description" content="The Iceberg is a songwriting scratchpad for Android. Catch a lyric or a hum in one tap, and get forgotten ideas back months later with what's in them: key, tempo and a way to pick them up. Save any hum as MIDI. No account, no cloud.">
   <meta property="og:title" content="The Iceberg: get your old song ideas back">
-  <meta property="og:description" content="Catch a lyric or a hum in one tap. Months later, The Iceberg brings it back with an honest reason why. No account, no cloud, no AI.">
+  <meta property="og:description" content="Catch a lyric or a hum in one tap. Months later, The Iceberg brings it back with what's in it and a way to pick it up. No account, no cloud.">
   <meta property="og:image" content="https://whitealpaca.tech/assets/share.png">
   <meta property="og:url" content="https://whitealpaca.tech/">
   <meta property="og:type" content="website">
@@ -77,6 +77,13 @@
             <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="play-time" data-f="len">0:14</span>
           </button>
+          <div class="heard" data-f="heardbox" hidden>
+            <p class="heard-title">What's in it</p>
+            <p class="heard-what" data-f="heardwhat"></p>
+            <p class="heard-facts" data-f="heardfacts"></p>
+            <p class="heard-title">Ways in</p>
+            <ul data-f="ways"></ul>
+          </div>
           <div class="why-this" data-f="whybox">
             <p class="why-title">Why this one</p>
             <ul data-f="reasons"></ul>
@@ -85,7 +92,7 @@
             <button class="btn btn-small" type="button" data-another>Another</button>
             <button class="btn-text" type="button" data-notnow>Not now</button>
           </div>
-          <p class="card-foot" data-f="foot">Chosen on this phone from how long it's been quiet. Nothing is analysed or sent anywhere.</p>
+          <p class="card-foot" data-f="foot">Chosen and listened to on this phone. Nothing is sent anywhere.</p>
         </article>
 
         <div class="scene-bottom load" style="--i:3">
@@ -157,11 +164,11 @@
                 <span class="v-water"></span>
                 <span class="rise-light"></span>
                 <span class="rise-ring"></span>
-                <span class="rise-label">You caught this 5 months ago.</span>
+                <span class="rise-label">Low hum · A minor · 140 BPM</span>
               </div>
               <span class="step-n">3</span>
               <h3>Get it back</h3>
-              <p>Tap <strong>Break the Ice</strong> and a forgotten idea rises to the surface, with the reasons it was picked. Open it, ask for another, or put it back for two weeks.</p>
+              <p>Tap <strong>Break the Ice</strong> and a forgotten idea rises to the surface with what's in it (a low hum, sounds minor, around 140 BPM) and a few ways to pick it up. Open it, ask for another, or put it back for two weeks.</p>
             </li>
           </ol>
         </div>
@@ -173,7 +180,20 @@
           <div class="feature-copy">
             <p class="tag">Resurfacing</p>
             <h2 class="reveal">The part Voice Memos doesn't do.</h2>
-            <p class="reveal">Break the Ice picks one older idea and tells you, in plain words, why it picked that one. No mystery, no feed, no algorithm guessing your taste. Just the ideas that have been quiet the longest, and the ones you never finished.</p>
+            <p class="reveal">A random old hum with no note is still a chore to open. So Break the Ice doesn't just hand you "a voice memo from March". It listens to it on your phone first and tells you what it is, then suggests a way back in.</p>
+
+            <div class="heard-demo reveal" aria-label="Example: what comes back with an old voice memo">
+              <p class="heard-title">What's in it</p>
+              <p class="heard-what">A low hummed line: could be a bass line</p>
+              <p class="heard-facts">Sounds minor, around A minor · Around 140 BPM (or 70) · From G2 to E3 · 0:18</p>
+              <p class="heard-title">Ways in</p>
+              <ul>
+                <li>Play it over Am – F – C – G.</li>
+                <li>It's low: loop it as the bass, then hum a top line over it.</li>
+                <li>At 140, try half-time drums: kick on 1, snare on 3.</li>
+              </ul>
+            </div>
+            <p class="reveal">Written lines come back the same way: how many lines, about how many syllables, which lines end alike, and where to go next. Which idea comes back is never a mystery either. No feed, no algorithm guessing your taste: just the ideas that have been quiet the longest, and the ones you never finished.</p>
 
             <div class="weights reveal">
               <p class="weights-title">What makes an idea come back</p>
@@ -186,7 +206,7 @@
                 <li style="--w:20%"><span>You starred it once</span><i></i></li>
                 <li style="--w:15%"><span>It has words or a recording with it</span><i></i></li>
               </ul>
-              <p class="weights-note">Ideas younger than a week never come back. Anything that surfaced in the last two days waits its turn. A little chance mixes the top few, so it never feels like a fixed list.</p>
+              <p class="weights-note">Ideas younger than a week wait while there's anything older. Anything that surfaced in the last two days waits its turn. A little chance mixes the top few, so it never feels like a fixed list.</p>
             </div>
           </div>
           <figure class="phone reveal"><img src="assets/screens/bti.webp" width="320" height="693" alt="Break the Ice in the app: a voice memo called Voicemail chords from 5 months ago. Why this one: you caught this 5 months ago, you haven't opened it since. Buttons: Open, Another, Not now." loading="lazy"></figure>
@@ -224,6 +244,7 @@
               <li>Your draft saves on every keystroke</li>
               <li>Leave mid-take, lock the phone, take a call: the recording is kept</li>
               <li>Name it later. Or never</li>
+              <li>Save any hum as MIDI at its tempo, or as audio, and drop it into your DAW</li>
             </ul>
           </div>
 
@@ -252,7 +273,7 @@
       <section class="feature" id="studio" data-depth="6 months">
         <div class="wrap split">
           <div class="feature-copy">
-            <p class="tag tag-plus">Pocket Studio · Plus</p>
+            <p class="tag">Pocket Studio</p>
             <h2 class="reveal">Turn a hum into a song sketch, right there on the bus.</h2>
             <p class="reveal">When an old idea comes back and it's good, you don't have to wait until you're home. Pocket Studio is a small, real studio on your phone: tracks, blocks, a mixer and a microphone.</p>
             <ul class="ticks reveal">
@@ -286,7 +307,7 @@
               <ul class="ticks">
                 <li><strong>No account.</strong> Open it and start. There is nothing to sign up for.</li>
                 <li><strong>No internet.</strong> The app doesn't even have internet permission. Check it in your phone's settings.</li>
-                <li><strong>No AI.</strong> Nothing writes, rewrites, translates or "improves" your words. Nothing listens to your recordings.</li>
+                <li><strong>No AI writing.</strong> Nothing writes, rewrites, translates or "improves" your words. Your recordings are listened to only on your phone, to tell you their key and tempo.</li>
                 <li><strong>No ads, no tracking.</strong> Not now, not later.</li>
               </ul>
             </div>
@@ -323,42 +344,8 @@
             <figure><div class="phone"><img src="assets/screens/library.webp" width="240" height="520" alt="Library: search words, projects and keys, grouped by today, this week and this month." loading="lazy"></div><figcaption><strong>Library.</strong> Search every lyric, key, BPM, chord and memo note.</figcaption></figure>
             <figure><div class="phone"><img src="assets/screens/beats.webp" width="240" height="520" alt="Beats: a 16-step drum machine with kits." loading="lazy"></div><figcaption><strong>Beats.</strong> A 16-step drum machine with 21 sounds and swing.</figcaption></figure>
           </div>
-          <p class="more-line reveal">Plus a tuner, a metronome, vocal pitch practice, Night and Morning themes, and five languages: English, Español, Русский, ไทย, 简体中文.</p>
+          <p class="more-line reveal">There's also a tuner, a metronome, vocal pitch practice, Night and Morning themes, and five languages: English, Español, Русский, ไทย, 简体中文.</p>
           <p class="discover reveal">Stay long enough and the deep starts showing you things. Fourteen small secrets join your iceberg over two years: a little fish after a week, a glowing jellyfish, a passing whale, a sunken ship, a narwhal. No streaks, and a discovery is never lost.</p>
-        </div>
-      </section>
-
-      <!-- ============ PLUS ============ -->
-      <section class="plus" id="plus" data-depth="the deep">
-        <div class="wrap narrow">
-          <h2 class="reveal">What's in Plus</h2>
-          <p class="reveal">The Iceberg Plus is the creative studio on top. Everything that keeps your ideas safe is never part of it.</p>
-          <div class="plus-cols reveal">
-            <div>
-              <h3>Never behind Plus</h3>
-              <ul>
-                <li>Writing and recording ideas</li>
-                <li>The iceberg, library and search</li>
-                <li>Break the Ice</li>
-                <li>Projects and Drift</li>
-                <li>Backups, including automatic ones</li>
-                <li>Widgets and shortcuts</li>
-                <li>Lyric writer and tuner</li>
-              </ul>
-            </div>
-            <div class="plus-side">
-              <h3>The Iceberg Plus</h3>
-              <ul>
-                <li>Pocket Studio</li>
-                <li>Beats</li>
-                <li>Keys</li>
-                <li>Vocal tools</li>
-                <li>Melody Sketch: a hum into notes</li>
-                <li>MIDI export</li>
-              </ul>
-            </div>
-          </div>
-          <p class="plus-note reveal">During the beta, everything in Plus is open to every tester. Details about Plus come before launch, and people on the beta list hear first.</p>
         </div>
       </section>
 
@@ -401,7 +388,7 @@
 
           <details>
             <summary>How does it decide which old idea comes back, and when?</summary>
-            <div><p>Only when you ask, by tapping Break the Ice, or once a day in the optional widget. There's no schedule pushing ideas at you.</p><p>When you ask, every idea gets a simple score on your phone. The biggest parts are time: how long ago you caught it, how long since you opened it, and whether it surfaced recently. Unfinished ideas, ideas not connected to anything, starred ideas and ideas with a recording get a small push. One of the top few is picked, and the screen shows you which of those reasons applied. Ideas younger than a week are left alone, and <em>Not now</em> hides one for two weeks.</p></div>
+            <div><p>Only when you ask, by tapping Break the Ice, or once a day in the optional widget. There's no schedule pushing ideas at you.</p><p>When you ask, every idea gets a simple score on your phone. The biggest parts are time: how long ago you caught it, how long since you opened it, and whether it surfaced recently. Unfinished ideas, ideas not connected to anything, starred ideas and ideas with a recording get a small push. One of the top few is picked, and the screen shows what's in it, a few ways in, and which of those reasons applied. Ideas younger than a week wait while there's anything older, and <em>Not now</em> hides one for two weeks.</p></div>
           </details>
 
           <details>
@@ -436,12 +423,12 @@
 
           <details>
             <summary>Is there any AI inside?</summary>
-            <div><p>No. Nothing in the app generates or rewrites content, and your recordings are never analysed somewhere else. The one experimental tool, Melody Sketch, turns a hummed memo into notes using plain pitch detection on your phone, and it's off unless you switch it on.</p></div>
+            <div><p>Nothing in the app generates or rewrites content. To tell you what's in a voice memo (a hum or words, its likely key, tempo and range), the app uses plain pitch detection on your phone, the same kind a tuner uses. Your recordings never leave the phone, and its guesses are worded as guesses: "sounds minor", "around 140 BPM".</p></div>
           </details>
 
           <details>
             <summary>Can I get my songs out again?</summary>
-            <div><p>Yes. Backups are ordinary ZIP files with your audio inside. Studio songs and melodies export as MIDI for any DAW. Your words are plain text you can select and copy anywhere.</p></div>
+            <div><p>Yes. Any voice memo saves as MIDI at its tempo, snapped to sixteenths, or as the original audio, so a hum goes into a session as notes instead of being played again by ear. Studio songs and melodies export as MIDI for any DAW. Backups are ordinary ZIP files with your audio inside, and your words are plain text you can select and copy anywhere.</p></div>
           </details>
 
           <details>
@@ -455,17 +442,17 @@
           </details>
 
           <details>
-            <summary>What does Plus cost?</summary>
-            <div><p>That isn't decided yet. During the beta, every Plus tool is open to testers. Capturing, the iceberg, Break the Ice and backups are never part of Plus.</p></div>
+            <summary>What does it cost? Is anything locked?</summary>
+            <div><p>The beta is free. Every tool is included: capture, the iceberg, Break the Ice, backups, Pocket Studio, Beats, Keys, vocal tools and MIDI export. There are no tiers, no subscription, no ads and nothing locked.</p></div>
           </details>
 
           <details>
             <summary>Who makes this?</summary>
-            <div><p>Me, Andrei Iakovlev. White Alpaca is my one-person studio, and The Iceberg is its first app. I make it slowly and with care, because I also had a phone full of forgotten hums. Write to me any time at <a href="mailto:anewyak@gmail.com">anewyak@gmail.com</a>.</p></div>
+            <div><p>Me, Andrei Iakovlev. White Alpaca is my one-person studio, and The Iceberg is its first app. I make it slowly and with care, because I also had a phone full of forgotten hums. Write to me any time at <a href="mailto:hello@whitealpaca.tech">hello@whitealpaca.tech</a>.</p></div>
           </details>
           <div class="contact reveal">
             <p>Questions, ideas, or just want to say hi?</p>
-            <a class="mail" href="mailto:anewyak@gmail.com">anewyak@gmail.com</a>
+            <a class="mail" href="mailto:hello@whitealpaca.tech">hello@whitealpaca.tech</a>
           </div>
         </div>
       </section>
@@ -475,7 +462,7 @@
 
   <footer class="foot">
     <p>© 2026 White Alpaca, by Andrei Iakovlev. Made slowly, one small thing at a time.</p>
-    <p><a href="privacy.html">Privacy</a> <a href="press/">Press kit</a> <a href="ru/" hreflang="ru" lang="ru">Русский</a> <a href="mailto:anewyak@gmail.com">anewyak@gmail.com</a></p>
+    <p><a href="privacy.html">Privacy</a> <a href="press/">Press kit</a> <a href="ru/" hreflang="ru" lang="ru">Русский</a> <a href="mailto:hello@whitealpaca.tech">hello@whitealpaca.tech</a></p>
   </footer>
 
   <script src="iceberg.js"></script>

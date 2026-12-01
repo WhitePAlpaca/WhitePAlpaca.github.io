@@ -24,7 +24,6 @@
   --ice: #9fc4dc;
   --lamp: #e9b872;
   --on-lamp: #1b1408;
-  --plus: #f0c98d;
   --melody: #c6bcf5;
 
   --sans: "Atkinson Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -197,6 +196,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .play.on .wave i:nth-child(odd) { animation-delay: -.45s; } .play.on .wave i:nth-child(3n) { animation-delay: -.2s; animation-duration: .7s; }
 @keyframes bar { from { transform: scaleY(.35); } to { transform: scaleY(1.15); } }
 .play-time { font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* What's in it: what the app heard, then ways in (hero card and the resurfacing example) */
+.heard { border-top: 1px solid var(--line); padding-top: 12px; margin-bottom: 12px; }
+.heard-title { margin: 0 0 4px; font-weight: 700; color: var(--lamp); font-size: .98rem; }
+.heard-what { margin: 0 0 2px; font: 600 1.15rem/1.35 var(--serif); color: var(--ink); }
+.heard-facts { margin: 0 0 10px; font-size: .95rem; line-height: 1.5; color: #b4c3d1; }
+.heard li, .heard-demo li { position: relative; padding-left: 18px; font-size: 1rem; line-height: 1.5; margin-bottom: 3px; }
+.heard li::before, .heard-demo li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--lamp); }
+.idea-card.in .heard li { opacity: 0; animation: in-left .6s var(--rise) forwards; animation-delay: calc(.35s + var(--k, 0) * 140ms); }
+.idea-card.has-heard .why-this li { font-size: .92rem; color: #b4c3d1; }
+.idea-card.has-heard .why-title { color: #b4c3d1; }
+.idea-card.has-heard .card-words { margin-bottom: 10px; }
+.idea-card.has-heard .card-sub { display: none; }
+.idea-card { max-height: calc(100svh - 240px); overflow-y: auto; overscroll-behavior: contain; }
+.heard-demo { margin: 22px 0; padding: 22px 24px; border-radius: var(--r-m); background: rgba(17, 26, 37, .72); border: 1px solid var(--line); }
+.heard-demo .heard-what { font-size: 1.3rem; }
+.heard-demo ul { margin: 0; padding: 0; list-style: none; }
 .why-this { border-top: 1px solid var(--line); padding-top: 12px; }
 .why-title { margin: 0 0 6px; font-weight: 700; color: var(--lamp); font-size: .98rem; }
 .why-this li { position: relative; padding-left: 18px; font-size: 1rem; line-height: 1.5; margin-bottom: 3px; }
@@ -311,7 +326,6 @@ blockquote footer { font-size: .98rem; color: var(--muted); }
 
 /* Features */
 .tag { display: inline-block; margin: 0 0 16px; padding: 4px 12px; border-radius: 999px; font-size: .92rem; font-weight: 700; color: var(--ice); background: rgba(159, 196, 220, .1); border: 1px solid rgba(159, 196, 220, .2); }
-.tag-plus { color: var(--plus); background: rgba(233, 184, 114, .1); border-color: rgba(233, 184, 114, .28); }
 .split { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
 .split.flip > :first-child { order: 2; }
 .feature-copy > p { font-size: 1.15rem; max-width: 36em; }
@@ -413,17 +427,6 @@ blockquote footer { font-size: .98rem; color: var(--muted); }
 .whale { width: 220px; bottom: 6%; animation: whale 80s linear infinite; animation-delay: -30s; fill: rgba(159, 196, 220, .07) !important; }
 .whale .eye { fill: rgba(159, 196, 220, .2); }
 @keyframes whale { from { right: -260px; } to { right: calc(100% + 260px); } }
-
-/* Plus */
-.plus-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 28px 0 22px; }
-.plus-cols > div { padding: 26px; border-radius: var(--r-m); background: rgba(17, 26, 37, .7); border: 1px solid var(--line); }
-.plus-cols .plus-side { border-color: rgba(233, 184, 114, .35); background: linear-gradient(160deg, rgba(233, 184, 114, .1), rgba(17, 26, 37, .7) 60%); }
-.plus-cols h3 { margin-bottom: 14px; }
-.plus-side h3 { color: var(--plus); }
-.plus-cols li { padding: 7px 0; border-bottom: 1px solid rgba(159, 196, 220, .08); color: var(--muted); font-size: 1.05rem; }
-.plus-cols li:last-child { border: 0; }
-.plus-note { font-size: 1.05rem; }
-@media (max-width: 620px) { .plus-cols { grid-template-columns: 1fr; } }
 
 /* FAQ */
 .faq details { border-bottom: 1px solid var(--line); }
