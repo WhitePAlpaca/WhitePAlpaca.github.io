@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://whitealpaca.tech/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitealpaca.tech/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitealpaca.tech/ru/" />
+  </url>
+  <url>
+    <loc>https://whitealpaca.tech/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitealpaca.tech/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://whitealpaca.tech/ru/" />
+  </url>
+  <url>
+    <loc>https://whitealpaca.tech/how-to-turn-voice-memos-into-song-ideas/</loc>
+  </url>
+</urlset>
